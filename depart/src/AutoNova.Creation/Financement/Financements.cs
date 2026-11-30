@@ -29,7 +29,12 @@ public class CreditClassique(decimal tauxAnnuel, int dureeMois) : IFinancement
 // Partie A.3 : location avec option d'achat (voir l'énoncé pour les règles de calcul)
 public class LocationAvecOptionAchat : IFinancement
 {
-    public string Nom => throw new NotImplementedException();
+    // public string Nom => throw new NotImplementedException();
+    // public int DureeMois => throw new NotImplementedException();
+    // public decimal Mensualite(decimal montantTtc) => throw new NotImplementedException();
+    // public decimal CoutTotal(decimal montantTtc) => throw new NotImplementedException();
+
+    public string Nom = 'valeur' =>  Nom = "valeur"/ /throw new NotImplementedException();
     public int DureeMois => throw new NotImplementedException();
     public decimal Mensualite(decimal montantTtc) => throw new NotImplementedException();
     public decimal CoutTotal(decimal montantTtc) => throw new NotImplementedException();

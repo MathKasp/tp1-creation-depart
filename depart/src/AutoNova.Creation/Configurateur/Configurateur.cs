@@ -44,3 +44,4 @@ public class Packs
     public TResultat Urbain<TResultat>(IConfigurateur<TResultat> configurateur, Modele modele) =>
         throw new NotImplementedException();
 }
+
