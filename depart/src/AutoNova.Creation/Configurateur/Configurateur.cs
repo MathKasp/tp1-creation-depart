@@ -16,14 +16,44 @@ public sealed record Configuration(Modele Modele, string Couleur, IReadOnlyList<
     decimal PrixHt, decimal PrixTtc);
 
 // Partie B.1 : le builder qui produit une Configuration validée et chiffrée
-#pragma warning disable CS9113 // retirer cette ligne quand le paramètre est utilisé
 public class ConfigurationBuilder(IParametresVente parametres) : IConfigurateur<Configuration>
-#pragma warning restore CS9113
 {
-    public void PourModele(Modele modele) => throw new NotImplementedException();
-    public void EnCouleur(string couleur) => throw new NotImplementedException();
-    public void AvecOption(Option option) => throw new NotImplementedException();
-    public Configuration Resultat() => throw new NotImplementedException();
+    private string _couleur = "blanc";
+    private Modele? _modele;
+    private readonly List<Option> _options = [];
+
+    public void PourModele(Modele modele) => _modele = modele;
+    public void EnCouleur(string couleur) => _couleur = couleur;
+    public void AvecOption(Option option) {
+        if (!_options.Contains(option)) {
+            _options.Add(option);
+        }
+    }
+
+    public Configuration Resultat()
+    {
+        var modele = _modele
+            ?? throw new InvalidOperationException("Un modèle doit être choisi avant de créer la configuration.");
+ 
+        var optionInvalide = _options.FirstOrDefault(option =>
+            option.ReserveeA is not null && option.ReserveeA != modele.Type);
+        if (optionInvalide is not null)
+            throw new InvalidOperationException(
+                $"L'option {optionInvalide.Libelle} n'est pas compatible avec le modèle {modele.Nom}.");
+ 
+        var prixHt = modele.PrixHt + _options.Sum(option => option.PrixHt);
+        var prixTtc = decimal.Round(
+            prixHt * (1 + parametres.TauxTva),
+            2);
+ 
+        return new Configuration(
+            modele,
+            _couleur,
+            _options.ToArray(),
+            prixHt,
+            prixTtc
+        );
+    }
 }
 
 // Partie B.3 : un second builder, autre représentation des mêmes étapes
