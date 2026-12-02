@@ -3,9 +3,27 @@ using PayFlux.Sdk;
 namespace AutoNova.Structure.Paiement;
 
 // Partie A.1
-#pragma warning disable CS9113 // retirer cette ligne quand le paramètre est utilisé
 public class AdaptateurPayFlux(PayFluxClient payFlux) : IServicePaiement
-#pragma warning restore CS9113
 {
-    public ResultatPaiement Payer(string moyen, decimal montantEuros) => throw new NotImplementedException();
+    public ResultatPaiement Payer(string moyen, decimal montantEuros)
+    {
+        var montantCentime = (long)decimal.Round(montantEuros * 100m);
+
+        int code;
+
+        try
+        {
+            code = payFlux.Debit(moyen, montantCentime, "EUR");
+
+            return code switch
+            {
+                0  => new ResultatPaiement(StatutPaiement.Accepte, "Paiement accepté"),
+                51 => new ResultatPaiement(StatutPaiement.Refuse, "Plafond de la carte dépassé"),
+                _  => new ResultatPaiement(StatutPaiement.Refuse, $"Paiement refusé (code {code})")
+            };
+        } catch (PayFluxException)
+        {
+            return new ResultatPaiement(StatutPaiement.Indisponible, "Service de paiement indisponible");
+        }
+    }
 }
