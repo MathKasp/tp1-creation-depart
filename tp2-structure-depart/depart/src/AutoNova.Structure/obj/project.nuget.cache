@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "crry6B2//NU=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\mathk\\OneDrive\\Bureau\\Boulot\\ESI\\Design_PatternC#\\tp1-creation-depart\\tp2-structure-depart\\depart\\src\\AutoNova.Structure\\AutoNova.Structure.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\mathk\\.nuget\\packages\\microsoft.extensions.dependencyinjection\\10.0.0\\microsoft.extensions.dependencyinjection.10.0.0.nupkg.sha512",
+    "C:\\Users\\mathk\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\10.0.0\\microsoft.extensions.dependencyinjection.abstractions.10.0.0.nupkg.sha512"
+  ],
+  "logs": []
+}
