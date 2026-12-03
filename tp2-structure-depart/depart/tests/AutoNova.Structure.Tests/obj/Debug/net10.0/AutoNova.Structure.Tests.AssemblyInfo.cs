@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("AutoNova.Structure.Tests")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8ef0c9271a5354b01bca22d79c88e23a41b7e818")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
 [assembly: System.Reflection.AssemblyProductAttribute("AutoNova.Structure.Tests")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AutoNova.Structure.Tests")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
